@@ -129,13 +129,14 @@ A SUID program lends the owner's power to whoever runs it. If the owner is `root
 
 **Example:** suppose a text editor had SUID `root`. Any user could open it and edit any file, including the password files. A shell with SUID is just as bad, since it is made for running any command.
 
-**Stay safe:**
+***NOTE : Even if permissions have S for users, if others have permission to execute it they can execute it with owner's id as effective id, S does'nt mean we cant run it with owner's id anymore, only the owner cant run it***
+
 
 - Add SUID only if there is no other way to do the job.
 - Never add it to editors, shells, `python` or `find`.
 - After practising, remove it: `chmod u-s basic`
 - Now and then, list every SUID file and look for ones you don't expect:
-
+  
 ```bash
 find / -perm -4000 -type f 2>/dev/null
 ```
