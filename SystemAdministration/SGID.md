@@ -69,12 +69,6 @@ Your user and group information:
 | Kine primary GID | 27 (sudo) |
 | Developers GID | 1001 |
 
-First, change the executable's ownership:
-
-```bash
-sudo chown root:developers random
-```
-
 Enable SGID:
 
 ```bash
